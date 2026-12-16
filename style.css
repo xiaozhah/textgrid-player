@@ -46,8 +46,6 @@ main { max-width: 1560px; margin: 0 auto; padding: 40px clamp(16px, 20vw - 176px
   overflow: hidden; text-overflow: ellipsis; }
 #audio-preview { margin-top: 10px; }
 .tiers { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
-.tiers label { display: flex; align-items: center; gap: 8px; font-family: var(--mono); font-size: 10px;
-  letter-spacing: .08em; text-transform: uppercase; color: var(--ink2); }
 .tiers select { max-width: 14em; font: 13px/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink);
   background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
 .tiers select:hover { border-color: var(--ink); }

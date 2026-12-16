@@ -118,7 +118,7 @@ async function session(name, bt, vp, scheme, full) {
   await rendered("female-7850.TextGrid");
   s = await st();
   check("example: player shown, no warning", s.result && !s.warn && !s.error, s.source);
-  check("example: source line names the TextGrid and tiers", s.source === "female-7850.TextGrid · words: words · phones: phones", s.source);
+  check("example: source line names the TextGrid", s.source === "female-7850.TextGrid", s.source);
   check("example: the words in the text", s.read.join(" ") === words0.map((v) => v.label).join(" "), `${s.read.length} words`);
   check("example: phones under the words", s.under.join(" ") === phones0.map((v) => v.label).join(" "), `${s.under.length} phones`);
   check("example: word tier = TextGrid", drawnMatches(s, tg0.tiers[0], s.words), `${s.words.length} cells`);
@@ -176,11 +176,11 @@ async function session(name, bt, vp, scheme, full) {
 
   // the tier selects: phones off, then on again
   await page.selectOption("#phone-tier", "-1");
-  await rendered("words: words");
+  await page.waitForFunction(() => !document.querySelector(".sp-phones"), null, { timeout: 30000 });
   s = await st();
-  check("phone tier none: no phone row, no phones under words", !s.phoneRow && !s.phoneAxis && !s.under.length && s.read.length === words0.length && s.source.endsWith("words: words"), s.source);
+  check("phone tier none: no phone row, no phones under words", !s.phoneRow && !s.phoneAxis && !s.under.length && s.read.length === words0.length);
   await page.selectOption("#phone-tier", "1");
-  await rendered("phones: phones");
+  await page.waitForFunction(() => !!document.querySelector(".sp-phones"), null, { timeout: 30000 });
   check("phone tier back", (await st()).phoneRow);
 
   if (full) {

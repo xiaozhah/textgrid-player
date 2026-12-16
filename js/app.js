@@ -51,9 +51,7 @@ async function loadGrid(file) {
   if (!tg.tiers.length) { fail(`${file.name}: no interval tiers.`); return false; }
   grid = { tg, file: file.name };
   $("grid-name").textContent = file.name;
-  // words: the first tier named like words, else the first; phones: the first other tier named like phones, else none
-  const w = Math.max(0, tg.tiers.findIndex((t) => /word/i.test(t.name)));
-  const p = tg.tiers.findIndex((t, k) => k !== w && /phone|phon|seg/i.test(t.name));
+  const [w, p] = pickTiers(tg.tiers);
   const opts = tg.tiers.map((t, k) => `<option value="${k}">${t.name.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`) || `tier ${k + 1}`}</option>`).join("");
   wordSel.innerHTML = opts; phoneSel.innerHTML = `<option value="-1">none</option>${opts}`;
   wordSel.value = String(w); phoneSel.value = String(p);
@@ -61,6 +59,22 @@ async function loadGrid(file) {
   return true;
 }
 wordSel.onchange = phoneSel.onchange = () => show();
+// words and phones by name (English or Chinese); failing that, by structure: the phone tier is the finer of two tiers
+// whose word edges all lie on its edges; failing that, the first tier and no phones
+const WORD = /word|词|字/i, PHONE = /phone|phon|seg|音素|音节|声韵|拼音/i;
+function pickTiers(tiers) {
+  let w = tiers.findIndex((t) => WORD.test(t.name)), p = tiers.findIndex((t, k) => k !== w && PHONE.test(t.name));
+  if (w >= 0 && p >= 0) return [w, p];
+  const units = (t) => t.intervals.filter((v) => !PAUSE.test(v.label.trim()));
+  const edges = (t) => new Set(units(t).flatMap((v) => [v.s.toFixed(3), v.e.toFixed(3)]));
+  let best = null;
+  tiers.forEach((a, i) => tiers.forEach((b, j) => {
+    if (i === j || (w >= 0 && j !== w) || (p >= 0 && i !== p) || units(a).length <= units(b).length || !units(b).length) return;
+    const ea = edges(a);
+    if ([...edges(b)].every((e) => ea.has(e)) && (!best || units(b).length > best[2])) best = [j, i, units(b).length];
+  }));
+  return best ? [best[0], best[1]] : [Math.max(0, w), p];
+}
 
 // the chosen tiers -> the player's words and phones, on the recording's length
 function show() {
@@ -86,7 +100,7 @@ function show() {
   for (const w of words) w.ipa = phones.filter((p) => p.label && p.s >= w.s - eps && p.e <= w.e + eps).map((p) => p.label).join("");
   const kept = [{ name: wt.name, items: words.map((w) => ({ text: w.label, start: w.s, end: w.e })) }];
   if (pt) kept.push({ name: pt.name, items: phones.filter((p) => p.label).map((p) => ({ text: p.raw, start: p.s, end: p.e })) });
-  const source = `${grid.file} · words: ${wt.name}${pt ? ` · phones: ${pt.name}` : ""}`;
+  const source = grid.file;
   player($("player"), { x, sr: SR, dur, name: audio.name, words, phones, hasPhones: !!pt, textGrid: textGrid(dur, kept), source });
 }
 

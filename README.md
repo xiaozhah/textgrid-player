@@ -30,9 +30,10 @@ work: browsers block ES modules on `file://`.
 
 ## Conventions
 
-- **Tiers**: the word tier is the first tier whose name contains "word" (any case), else the first tier; the phone
-  tier is the first other tier whose name contains "phone", "phon" or "seg", else none. The two selects change
-  either; with no phone tier the player shows words and pauses only.
+- **Tiers**: by name first: words "word", "词" or "字"; phones "phone", "phon", "seg", "音素", "音节", "声韵" or "拼音"
+  (any case). Failing that, by structure: of two tiers whose word edges all lie on the other's edges, the finer is the
+  phone tier. Failing that, the first tier and no phones. The two selects (word tier, then phone tier) change either;
+  with no phone tier the player shows words and pauses only. Labels in any script (UTF-8 or UTF-16) are shown as written.
 - **Pauses**: an empty label or `sil`, `sp`, `spn`, `<eps>` (any case, surrounding spaces ignored) is a pause, not a
   word or phone. Adjacent pauses merge; on the word tier a pause is simply not a word.
 - **Phones**: ARPAbet labels (with or without stress digits) are shown in IPA (General American, no stress marks);
