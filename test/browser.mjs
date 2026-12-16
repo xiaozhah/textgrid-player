@@ -197,7 +197,7 @@ async function session(name, bt, vp, scheme, full) {
   await page.click("#example-zh"); await rendered("zh-prompt.TextGrid");
   const zh = await page.evaluate(() => ({ read: [...document.querySelectorAll(".sp-wt")].map((e) => e.textContent).join(""), under: [...document.querySelectorAll(".sp-wp i")].map((e) => e.textContent).join(" "),
     rows: [...document.querySelectorAll(".sp-axis > div")].slice(3).map((e) => e.textContent).join("|") }));
-  check("Chinese example: characters over pinyin, three tier rows", zh.read === "希望你以后能够做的比我还好呦" && zh.under.startsWith("xī wàng nǐ") && zh.rows === "汉字|拼音|子句", JSON.stringify(zh));
+  check("Chinese example: characters over initials and finals, four tier rows", zh.read === "希望你以后能够做的比我还好呦" && zh.under.startsWith("x ī w àng n ǐ") && zh.rows === "汉字|声韵母|子句|拼音", JSON.stringify(zh));
   await snap("example_zh");
   await page.click("#example"); await rendered("female-7850.TextGrid");
 

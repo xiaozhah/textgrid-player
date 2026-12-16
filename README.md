@@ -18,7 +18,7 @@ python -m http.server 8000     # open http://localhost:8000 (ES modules do not l
 ## Tiers
 
 All interval tiers are drawn under the spectrogram. The text above the player reads from a word tier and a phone
-tier, chosen by name (`word`, `词`, `字`; `phone`, `seg`, `音素`, `音节`, `拼音`) or by structure, and changeable in the two
+tier, chosen by name (`word`, `词`, `字`; `phone`, `seg`, `音素`, `声韵`; failing those `音节`, `拼音`) or by structure, and changeable in the two
 selects. Empty labels and `sil`, `sp`, `spn`, `<eps>` are pauses. ARPAbet phones are shown in IPA; other labels as
 written. The downloaded TextGrid holds every tier.
 
@@ -37,4 +37,4 @@ Code: MIT. Fonts: SIL Open Font License 1.1 (`fonts/OFL.txt`).
   <https://www.openslr.org/141/>), aligned to its text.
 - `examples/zh-prompt.*`: the zero-shot prompt of CosyVoice (`asset/zero_shot_prompt.wav`, Apache-2.0,
   <https://github.com/FunAudioLLM/CosyVoice>), aligned with MFA (Mandarin) and split to characters; tiers: clause,
-  characters, pinyin.
+  characters, pinyin, initials and finals.

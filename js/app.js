@@ -61,9 +61,10 @@ async function loadGrid(file) {
 wordSel.onchange = phoneSel.onchange = () => show();
 // words and phones by name (English or Chinese); failing that, by structure: the phone tier is the finer of two tiers
 // whose word edges all lie on its edges; failing that, the first tier and no phones
-const WORD = /word|词|字/i, PHONE = /phone|phon|seg|音素|音节|声韵|拼音/i;
+const WORD = /word|词|字/i, PHONE = /phone|phon|seg|音素|声韵/i, SYLLABLE = /音节|拼音/i;
 function pickTiers(tiers) {
   let w = tiers.findIndex((t) => WORD.test(t.name)), p = tiers.findIndex((t, k) => k !== w && PHONE.test(t.name));
+  if (p < 0) p = tiers.findIndex((t, k) => k !== w && SYLLABLE.test(t.name));
   if (w >= 0 && p >= 0) return [w, p];
   const units = (t) => t.intervals.filter((v) => !PAUSE.test(v.label.trim()));
   const edges = (t) => new Set(units(t).flatMap((v) => [v.s.toFixed(3), v.e.toFixed(3)]));
