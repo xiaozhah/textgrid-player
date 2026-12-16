@@ -1,5 +1,7 @@
 # TextGrid player
 
+Live: <https://textgrid-player.vercel.app/>
+
 A static page that shows a recording and its Praat TextGrid in one player: the words in reading order with each
 word's phones (IPA) and the pauses between them, an overview, the waveform, a wideband spectrogram and the word and
 phone tiers, all following one playhead. Click a word, phone or pause to hear it alone; drag to select; zoom by a
@@ -79,4 +81,4 @@ page's own server. Last run: 284/284 checks (Chromium and WebKit).
 
 ## Licence
 
-Fonts: SIL Open Font License 1.1 (`fonts/OFL.txt`). The example recording is LibriTTS-R (CC BY 4.0).
+Code: MIT (`LICENSE`). Fonts: SIL Open Font License 1.1 (`fonts/OFL.txt`). The example recording is LibriTTS-R (CC BY 4.0).
