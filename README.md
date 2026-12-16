@@ -1,4 +1,4 @@
-# TextGrid viewer
+# TextGrid player
 
 A static page that shows a recording and its Praat TextGrid in one player: the words in reading order with each
 word's phones (IPA) and the pauses between them, an overview, the waveform, a wideband spectrogram and the word and
@@ -76,3 +76,7 @@ page's own server. Last run: 284/284 checks (Chromium and WebKit).
 `examples/female-7850.wav` is utterance 7850_286674_000004_000001 of LibriTTS-R dev-clean (CC BY 4.0,
 <https://www.openslr.org/141/>), 16 kHz mono. Its TextGrid is a forced alignment of the recording and its text
 (words, IPA phones, 20 ms grid).
+
+## Licence
+
+Code: MIT (`LICENSE`). Fonts: SIL Open Font License 1.1 (`fonts/OFL.txt`). The example recording is LibriTTS-R (CC BY 4.0).

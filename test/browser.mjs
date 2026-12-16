@@ -18,7 +18,7 @@ import { parseWav } from "../js/wav.js";
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const argv = process.argv.slice(2), opt = (k, d) => { const i = argv.indexOf(k); if (i < 0) return d; const v = []; for (let j = i + 1; j < argv.length && !argv[j].startsWith("--"); j++) v.push(argv[j]); return v; };
-const browsers = opt("--browsers", ["chromium", "webkit"]), out = opt("--out", [join(tmpdir(), "textgrid-viewer-check")])[0];
+const browsers = opt("--browsers", ["chromium", "webkit"]), out = opt("--out", [join(tmpdir(), "textgrid-player-check")])[0];
 const VIEWPORTS = { wide: { width: 1440, height: 1080 }, desktop: { width: 1280, height: 800 }, phone: { width: 390, height: 844 } };
 mkdirSync(out, { recursive: true });
 
@@ -36,7 +36,7 @@ if (!PAGE) {
 }
 
 // inputs
-const media = mkdtempSync(join(tmpdir(), "textgrid-viewer-"));
+const media = mkdtempSync(join(tmpdir(), "textgrid-player-"));
 const buf = (b) => b.buffer.slice(b.byteOffset, b.byteOffset + b.length);
 const EX = { wav: join(ROOT, "examples", "female-7850.wav"), grid: join(ROOT, "examples", "female-7850.TextGrid") };
 const x0 = parseWav(buf(readFileSync(EX.wav))).samples, dur0 = x0.length / 16000;

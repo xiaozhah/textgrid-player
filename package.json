@@ -1,5 +1,5 @@
 {
-  "name": "textgrid-viewer",
+  "name": "textgrid-player",
   "private": true,
   "type": "module",
   "description": "Tests: the TextGrid reader in Node; the page in headless browsers with Playwright.",
