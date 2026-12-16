@@ -17,7 +17,7 @@ python -m http.server 8000     # open http://localhost:8000 (ES modules do not l
 
 ## Tiers
 
-All interval tiers are drawn under the spectrogram. The text above the player reads from a word tier and a phone
+All interval tiers are drawn under the spectrogram, in the TextGrid's order. The text above the player reads from a word tier and a phone
 tier, chosen by name (`word`, `词`, `字`; `phone`, `seg`, `音素`, `声韵`; failing those `音节`, `拼音`) or by structure, and changeable in the two
 selects. Empty labels and `sil`, `sp`, `spn`, `<eps>` are pauses. ARPAbet phones are shown in IPA; other labels as
 written. The downloaded TextGrid holds every tier.

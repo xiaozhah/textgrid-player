@@ -108,6 +108,7 @@ const urls = [];  // the last player's object URLs, let go with it
 // phones holds only the pauses, drawn in the word tier, and no phones show under the words.
 export async function player(el, d) {
   const { x, sr, dur, words, phones, hasPhones, extra = [] } = d, eps = 1e-6;
+  const order = d.order ?? ["w", ...(hasPhones ? ["p"] : []), ...extra.map((_, i) => `x${i}`)];
   for (const u of urls.splice(0)) URL.revokeObjectURL(u);
   const kinds = { w: [], p: [], g: [] }, xkeys = extra.map((_, i) => `x${i}`), xname = Object.fromEntries(extra.map((t, i) => [`x${i}`, t.name]));
   extra.forEach((t, i) => { kinds[`x${i}`] = t.cells.map((c) => ({ k: `x${i}`, s: c.s, e: c.e, label: c.label, els: [] })); });
@@ -150,14 +151,13 @@ export async function player(el, d) {
     + `<div class="sp-read" data-size="${words.length <= 40 ? "m" : "s"}">${read}</div>`
     + `<div class="sp-over"><div class="sp-win"></div>${wave(x, 800)}<i></i></div>`
     + '<div class="sp-scope"><div class="sp-axis"><div class="sp-ax-ruler">s</div><div class="sp-ax-wave"></div>'
-    + `<div class="sp-ax-spec">${khz.join("")}<em>kHz</em></div><div class="sp-ax-words">${esc(d.wordName)}</div>${hasPhones ? `<div class="sp-ax-phones">${esc(d.phoneName)}</div>` : ""}${extra.map((t) => `<div class="sp-ax-x">${esc(t.name)}</div>`).join("")}</div>`
+    + `<div class="sp-ax-spec">${khz.join("")}<em>kHz</em></div>${order.map((k) => k === "w" ? `<div class="sp-ax-words">${esc(d.wordName)}</div>` : k === "p" ? `<div class="sp-ax-phones">${esc(d.phoneName)}</div>` : `<div class="sp-ax-x">${esc(xname[k])}</div>`).join("")}</div>`
     + '<div class="sp-scroll"><div class="sp-lane"><div class="sp-ruler"></div>'
     + `<div class="sp-seek"><div class="sp-wave">${wave(x, Math.min(300 * Math.max(1, Math.round(dur)), 12000))}</div>`
     + `<div class="sp-spec"><div></div></div><div class="sp-bounds">${bounds}</div><div class="sp-band"></div><div class="sp-sel" hidden></div></div>`
-    + (hasPhones ? `<div class="sp-tier sp-words">${kinds.w.map(cell).join("")}</div>`
-      + `<div class="sp-tier sp-phones">${[...kinds.p, ...kinds.g].sort((a, b) => a.s - b.s).map(cell).join("")}</div>`
-      : `<div class="sp-tier sp-words">${[...kinds.w, ...kinds.g].sort((a, b) => a.s - b.s).map(cell).join("")}</div>`)
-    + xkeys.map((k) => `<div class="sp-tier sp-extra">${kinds[k].map(cell).join("")}</div>`).join("")
+    + order.map((k) => k === "w" ? `<div class="sp-tier sp-words">${(hasPhones ? kinds.w : [...kinds.w, ...kinds.g].sort((a, b) => a.s - b.s)).map(cell).join("")}</div>`
+      : k === "p" ? `<div class="sp-tier sp-phones">${[...kinds.p, ...kinds.g].sort((a, b) => a.s - b.s).map(cell).join("")}</div>`
+      : `<div class="sp-tier sp-extra">${kinds[k].map(cell).join("")}</div>`).join("")
     + '<div class="sp-hover"><span></span></div><div class="sp-cursor"></div></div></div></div>'
     + '<div class="sp-info"></div>'
     + `<div class="sp-foot"><dl><div title="pauses inside the recording; 5th&ndash;95th percentile of their lengths"><dt>pauses</dt><dd>${ms.length} <small>${spread}</small></dd></div></dl>`

@@ -187,7 +187,7 @@ async function session(name, bt, vp, scheme, full) {
   await pick("#grid-file", join(ROOT, "test", "fixtures", "multi.TextGrid"));
   await rendered("multi.TextGrid");
   const rows = await page.$$eval(".sp-axis > div:not(.sp-ax-ruler):not(.sp-ax-wave):not(.sp-ax-spec)", (e) => e.map((x) => x.textContent));
-  check("every interval tier has a row, in the TextGrid's naming", rows.join("|") === "词|音素|说话人|notes", rows.join("|"));
+  check("every interval tier has a row, in the TextGrid's naming", rows.join("|") === "说话人|词|音素|notes", rows.join("|"));
   check("the extra tiers' cells are drawn", (await page.$$eval(".sp-extra .sp-seg", (e) => e.length)) === 5);
   await page.click(".sp-extra .sp-seg >> nth=1");
   check("click a cell of another tier: heard and named", (await page.textContent(".sp-info")).includes("说话人"));
@@ -197,7 +197,7 @@ async function session(name, bt, vp, scheme, full) {
   await page.click("#example-zh"); await rendered("zh-prompt.TextGrid");
   const zh = await page.evaluate(() => ({ read: [...document.querySelectorAll(".sp-wt")].map((e) => e.textContent).join(""), under: [...document.querySelectorAll(".sp-wp i")].map((e) => e.textContent).join(" "),
     rows: [...document.querySelectorAll(".sp-axis > div")].slice(3).map((e) => e.textContent).join("|") }));
-  check("Chinese example: characters over initials and finals, four tier rows", zh.read === "希望你以后能够做的比我还好呦" && zh.under.startsWith("x ī w àng n ǐ") && zh.rows === "汉字|声韵母|子句|拼音", JSON.stringify(zh));
+  check("Chinese example: characters over initials and finals, four tier rows", zh.read === "希望你以后能够做的比我还好呦" && zh.under.startsWith("x ī w àng n ǐ") && zh.rows === "子句|汉字|拼音|声韵母", JSON.stringify(zh));
   await snap("example_zh");
   await page.click("#example"); await rendered("female-7850.TextGrid");
 

@@ -100,11 +100,13 @@ function show() {
   pause(t, dur);
   for (const w of words) w.ipa = phones.filter((p) => p.label && p.s >= w.s - eps && p.e <= w.e + eps).map((p) => p.label).join("");
   const extra = tg.tiers.filter((t) => t !== wt && t !== pt).map((t) => ({ name: t.name, cells: clip(t) }));
+  let xi = 0;
+  const order = tg.tiers.map((t) => (t === wt ? "w" : t === pt ? "p" : `x${xi++}`));  // the rows, as the TextGrid orders its tiers
   const kept = tg.tiers.map((t) => t === wt ? { name: t.name, items: words.map((w) => ({ text: w.label, start: w.s, end: w.e })) }
     : t === pt ? { name: t.name, items: phones.filter((p) => p.label).map((p) => ({ text: p.raw, start: p.s, end: p.e })) }
     : { name: t.name, items: clip(t).filter((v) => v.label).map((v) => ({ text: v.label, start: v.s, end: v.e })) });
   const source = grid.file;
-  player($("player"), { x, sr: SR, dur, name: audio.name, words, phones, hasPhones: !!pt, wordName: wt.name, phoneName: pt?.name, extra, textGrid: textGrid(dur, kept), source });
+  player($("player"), { x, sr: SR, dur, name: audio.name, words, phones, hasPhones: !!pt, wordName: wt.name, phoneName: pt?.name, extra, order, textGrid: textGrid(dur, kept), source });
 }
 
 // the pickers, a drop of either or both files, the example
