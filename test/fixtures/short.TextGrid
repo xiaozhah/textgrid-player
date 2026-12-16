@@ -1,0 +1,35 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+0
+1.5
+<exists>
+3
+"TextTier"
+"events"
+0
+1.5
+2
+0.3
+"click"
+1.1
+""
+"IntervalTier"
+"Word"
+0
+1.5
+2
+0
+0.75
+"hello"
+0.75
+1.5
+"world"
+"IntervalTier"
+"phones"
+0
+1.5
+1
+0
+1.5
+"h"

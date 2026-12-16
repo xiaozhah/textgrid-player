@@ -1,0 +1,8 @@
+{
+  "name": "textgrid-viewer",
+  "private": true,
+  "type": "module",
+  "description": "Tests: the TextGrid reader in Node; the page in headless browsers with Playwright.",
+  "scripts": { "test": "node test/parse.mjs", "browser": "node test/browser.mjs" },
+  "devDependencies": { "playwright-core": "1.65.1" }
+}
