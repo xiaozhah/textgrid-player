@@ -2,9 +2,9 @@
 :root {
   --paper: #f2efe7; --card: #fbfaf6; --ink: #1a1713; --ink2: #6d675c; --ink3: #a8a193;
   --rule: #dbd5c7; --rule2: #e8e3d7; --now: #df3d17; --now-soft: rgba(223, 61, 23, .1);
-  --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
-  --ipa: 'Charis SIL', 'Gentium Plus', 'Doulos SIL', 'DejaVu Serif', serif;
-  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --serif: 'Newsreader', 'Iowan Old Style', 'Palatino Linotype', Georgia, 'Songti SC', 'Source Han Serif SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'SimSun', serif;
+  --ipa: 'Charis SIL', 'Gentium Plus', 'Doulos SIL', 'DejaVu Serif', 'Songti SC', 'Source Han Serif SC', 'Noto Serif CJK SC', 'Noto Serif SC', 'SimSun', serif;
+  --sans: 'IBM Plex Sans', system-ui, 'PingFang SC', 'Source Han Sans SC', 'Noto Sans CJK SC', 'Microsoft YaHei', sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, 'DejaVu Sans Mono', monospace;
   color-scheme: light;
 }
