@@ -31,8 +31,14 @@
         <div class="pick"><button type="button" id="grid-pick">choose a TextGrid</button><span class="file-name" id="grid-name" aria-live="polite"></span></div>
         <input id="grid-file" type="file" accept=".TextGrid,.textgrid,text/plain" hidden>
       </div>
+      <div class="tiers" id="tiers" hidden>
+        <span class="cap">Text above</span>
+        <p class="info">Read from these tiers. All tiers are drawn below.</p>
+        <div class="selects"><select id="word-tier" aria-label="word tier"></select><select id="phone-tier" aria-label="phone tier"></select></div>
+      </div>
       <p class="info">Or drop both files on the page.</p>
-      <button type="button" id="example">try the example</button>
+      <button type="button" id="example">try the English example</button>
+      <button type="button" id="example-zh">try the Chinese example</button>
       <p id="warn" class="note" role="status" hidden></p>
       <p id="error" class="note" role="alert" hidden></p>
     </section>

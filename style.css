@@ -58,6 +58,12 @@ body.drop::after { content: 'Drop the recording and its TextGrid'; position: fix
   background: color-mix(in srgb, var(--paper) 88%, transparent); }
 
 /* ---- the player ---- */
+.tiers { margin-top: 12px; }
+.tiers select { max-width: 14em; font: 13px/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink);
+  background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
+.tiers select:hover { border-color: var(--ink); }
+.tiers .info { margin: 2px 0 6px; }
+.tiers .selects { display: flex; flex-wrap: wrap; gap: 8px 12px; }
 .sp { --h-wave: 46px; --h-spec: 176px; --h-words: 34px; --h-phones: 30px; --h-extra: 28px; --h-ruler: 22px; --gutter: 44px;
   position: relative; outline: none; }
 .sp-grow { flex: 1; }

@@ -5,8 +5,9 @@ import { parseWav } from "./wav.js";
 
 const SR = 16000, SLACK = 0.02, eps = 1e-6;
 const PAUSE = /^(|sil|sp|spn|<eps>)$/i;  // labels that mark a pause, not a word or phone
-const EXAMPLE = { wav: "female-7850.wav", grid: "female-7850.TextGrid" };
+const EXAMPLES = { example: ["female-7850.wav", "female-7850.TextGrid"], "example-zh": ["zh-prompt.wav", "zh-prompt.TextGrid"] };
 const $ = (id) => document.getElementById(id);
+const wordSel = $("word-tier"), phoneSel = $("phone-tier");
 let audio = null, grid = null, audioJob = 0, gridJob = 0;  // audio: {x, name, url, file}; grid: {tg, file}
 
 const say = (el, msg) => { el.textContent = msg; el.hidden = !msg; };
@@ -51,9 +52,13 @@ async function loadGrid(file) {
   grid = { tg, file: file.name };
   $("grid-name").textContent = file.name;
   const [w, p] = pickTiers(tg.tiers);
-  grid.pick = [w, p];
+  const opts = tg.tiers.map((t, k) => `<option value="${k}">${t.name.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`) || `tier ${k + 1}`}</option>`).join("");
+  wordSel.innerHTML = opts; phoneSel.innerHTML = `<option value="-1">none</option>${opts}`;
+  wordSel.value = String(w); phoneSel.value = String(p);
+  $("tiers").hidden = false;
   return true;
 }
+wordSel.onchange = phoneSel.onchange = () => show();
 // words and phones by name (English or Chinese); failing that, by structure: the phone tier is the finer of two tiers
 // whose word edges all lie on its edges; failing that, the first tier and no phones
 const WORD = /word|词|字/i, PHONE = /phone|phon|seg|音素|音节|声韵|拼音/i;
@@ -75,7 +80,7 @@ function pickTiers(tiers) {
 function show() {
   if (!audio || !grid) return;
   const { x } = audio, { tg } = grid, dur = x.length / SR;
-  const wt = tg.tiers[grid.pick[0]], pt = tg.tiers[grid.pick[1]] ?? null;
+  const wt = tg.tiers[+wordSel.value], pt = tg.tiers[+phoneSel.value] ?? null;
   const off = Math.abs(tg.xmax - dur) > SLACK;
   say($("warn"), off ? `The TextGrid runs to ${tg.xmax.toFixed(2)} s, the recording to ${dur.toFixed(2)} s; shown on the recording's length.` : "");
   const clip = (tier) => tier.intervals.filter((v) => v.s < dur - eps && v.e > v.s)
@@ -116,11 +121,10 @@ document.addEventListener("drop", (e) => {
   e.preventDefault(); over = 0; veil(false);
   load([...e.dataTransfer.files].slice(0, 2));
 });
-$("example").onclick = async () => {
+for (const [id, [wav, tgFile]] of Object.entries(EXAMPLES)) $(id).onclick = async () => {
   fail("");
   try {
     const get = async (n) => { const r = await fetch(`examples/${n}`); if (!r.ok) throw new Error(`${n}: ${r.status}`); return new File([await r.blob()], n); };
-    const [w, g] = await Promise.all([get(EXAMPLE.wav), get(EXAMPLE.grid)]);
-    await load([w, g]);
+    await load(await Promise.all([get(wav), get(tgFile)]));
   } catch (err) { fail(`The example could not be loaded: ${err.message || err}`); }
 };

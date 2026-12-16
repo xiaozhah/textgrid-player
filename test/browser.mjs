@@ -174,6 +174,15 @@ async function session(name, bt, vp, scheme, full) {
   check("? opens the help", await page.isVisible(".sp-help"));
   await page.keyboard.press("Escape");
 
+  // the tier selects (the text above reads from them): phones off, then on again
+  await page.selectOption("#phone-tier", "-1");
+  await page.waitForFunction(() => !document.querySelector(".sp-phones"), null, { timeout: 30000 });
+  s = await st();
+  check("phone tier none: no phone row, no phones under words", !s.phoneRow && !s.phoneAxis && !s.under.length && s.read.length === words0.length);
+  await page.selectOption("#phone-tier", "1");
+  await page.waitForFunction(() => !!document.querySelector(".sp-phones"), null, { timeout: 30000 });
+  check("phone tier back", (await st()).phoneRow);
+
   // a TextGrid with more tiers (Chinese labels, a point tier skipped): every interval tier is drawn
   await pick("#grid-file", join(ROOT, "test", "fixtures", "multi.TextGrid"));
   await rendered("multi.TextGrid");
@@ -182,6 +191,14 @@ async function session(name, bt, vp, scheme, full) {
   check("the extra tiers' cells are drawn", (await page.$$eval(".sp-extra .sp-seg", (e) => e.length)) === 5);
   await page.click(".sp-extra .sp-seg >> nth=1");
   check("click a cell of another tier: heard and named", (await page.textContent(".sp-info")).includes("说话人"));
+  await page.click("#example"); await rendered("female-7850.TextGrid");
+
+  // the Chinese example: three tiers (clause, characters, pinyin), characters over their pinyin
+  await page.click("#example-zh"); await rendered("zh-prompt.TextGrid");
+  const zh = await page.evaluate(() => ({ read: [...document.querySelectorAll(".sp-wt")].map((e) => e.textContent).join(""), under: [...document.querySelectorAll(".sp-wp i")].map((e) => e.textContent).join(" "),
+    rows: [...document.querySelectorAll(".sp-axis > div")].slice(3).map((e) => e.textContent).join("|") }));
+  check("Chinese example: characters over pinyin, three tier rows", zh.read === "希望你以后能够做的比我还好呦" && zh.under.startsWith("xī wàng nǐ") && zh.rows === "汉字|拼音|子句", JSON.stringify(zh));
+  await snap("example_zh");
   await page.click("#example"); await rendered("female-7850.TextGrid");
 
   if (full) {
