@@ -96,7 +96,7 @@ async function session(name, bt, vp, scheme, full) {
       source: q(".sp-source")?.textContent, clock: q(".sp-clock b")?.textContent, total: q(".sp-clock span")?.textContent, time: a?.currentTime, playing: !!q(".sp.playing"),
       clip: clip && clip.dataset.s !== undefined ? { s: +clip.dataset.s, e: +clip.dataset.e } : null, info: q(".sp-info")?.innerText.replace(/\s+/g, " "),
       sel: !!q(".sp-sel") && !q(".sp-sel").hidden, lane: q(".sp-lane")?.clientWidth, view: q(".sp-scroll")?.clientWidth, win: q('[data-zoom="win"]')?.textContent,
-      tiers: [q("#word-tier").value, q("#phone-tier").value], audioName: q("#audio-name").textContent, gridName: q("#grid-name").textContent,
+      audioName: q("#audio-name").textContent, gridName: q("#grid-name").textContent,
       overflow: document.documentElement.scrollWidth - innerWidth };
   });
   const rendered = (src) => page.waitForFunction((s) => document.querySelector(".sp-source")?.textContent.includes(s), src, { timeout: 30000 });
@@ -174,21 +174,22 @@ async function session(name, bt, vp, scheme, full) {
   check("? opens the help", await page.isVisible(".sp-help"));
   await page.keyboard.press("Escape");
 
-  // the tier selects: phones off, then on again
-  await page.selectOption("#phone-tier", "-1");
-  await page.waitForFunction(() => !document.querySelector(".sp-phones"), null, { timeout: 30000 });
-  s = await st();
-  check("phone tier none: no phone row, no phones under words", !s.phoneRow && !s.phoneAxis && !s.under.length && s.read.length === words0.length);
-  await page.selectOption("#phone-tier", "1");
-  await page.waitForFunction(() => !!document.querySelector(".sp-phones"), null, { timeout: 30000 });
-  check("phone tier back", (await st()).phoneRow);
+  // a TextGrid with more tiers (Chinese labels, a point tier skipped): every interval tier is drawn
+  await pick("#grid-file", join(ROOT, "test", "fixtures", "multi.TextGrid"));
+  await rendered("multi.TextGrid");
+  const rows = await page.$$eval(".sp-axis > div:not(.sp-ax-ruler):not(.sp-ax-wave):not(.sp-ax-spec)", (e) => e.map((x) => x.textContent));
+  check("every interval tier has a row, in the TextGrid's naming", rows.join("|") === "词|音素|说话人|notes", rows.join("|"));
+  check("the extra tiers' cells are drawn", (await page.$$eval(".sp-extra .sp-seg", (e) => e.length)) === 5);
+  await page.click(".sp-extra .sp-seg >> nth=1");
+  check("click a cell of another tier: heard and named", (await page.textContent(".sp-info")).includes("说话人"));
+  await page.click("#example"); await rendered("female-7850.TextGrid");
 
   if (full) {
     // a words-only TextGrid chosen
     await pick("#grid-file", M.wordsOnly);
     await rendered("words-only.TextGrid");
     s = await st();
-    check("words-only TextGrid: words, no phone row", s.read.length === words0.length && !s.phoneRow && !s.under.length && s.tiers[1] === "-1", `${s.read.length} words`);
+    check("words-only TextGrid: words, no phone row", s.read.length === words0.length && !s.phoneRow && !s.under.length, `${s.read.length} words`);
     check("words-only: pauses in the text and the word tier", s.gapsRead > 0 && s.words.some((c) => c.gap), `${s.gapsRead} pauses`);
     await page.click(".sp-words .sp-seg:not(.gap) >> nth=2", { force: true });
     s = await st();

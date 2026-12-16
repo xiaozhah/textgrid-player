@@ -1,0 +1,229 @@
+File type = "ooTextFile"
+Object class = "TextGrid"
+
+xmin = 0
+xmax = 8.44
+tiers? <exists>
+size = 5
+item []:
+    item [1]:
+        class = "IntervalTier"
+        name = "说话人"
+        xmin = 0
+        xmax = 8.44
+        intervals: size = 2
+        intervals [1]:
+            xmin = 0
+            xmax = 4.4
+            text = "说话人 A"
+        intervals [2]:
+            xmin = 4.4
+            xmax = 8.44
+            text = "说话人 B"
+    item [2]:
+        class = "IntervalTier"
+        name = "词"
+        xmin = 0
+        xmax = 8.44
+        intervals: size = 11
+        intervals [1]:
+            xmin = 0
+            xmax = 0.5
+            text = ""
+        intervals [2]:
+            xmin = 0.5
+            xmax = 1.2
+            text = "你好"
+        intervals [3]:
+            xmin = 1.2
+            xmax = 1.5
+            text = ""
+        intervals [4]:
+            xmin = 1.5
+            xmax = 2.1
+            text = "我们"
+        intervals [5]:
+            xmin = 2.1
+            xmax = 2.8
+            text = "今天"
+        intervals [6]:
+            xmin = 2.8
+            xmax = 3.1
+            text = "去"
+        intervals [7]:
+            xmin = 3.1
+            xmax = 3.9
+            text = "北京"
+        intervals [8]:
+            xmin = 3.9
+            xmax = 4.4
+            text = ""
+        intervals [9]:
+            xmin = 4.4
+            xmax = 5.6
+            text = "天安门"
+        intervals [10]:
+            xmin = 5.6
+            xmax = 6.4
+            text = "广场"
+        intervals [11]:
+            xmin = 6.4
+            xmax = 8.44
+            text = ""
+    item [3]:
+        class = "TextTier"
+        name = "事件"
+        xmin = 0
+        xmax = 8.44
+        points: size = 1
+        points [1]:
+            number = 3.5
+            mark = "咳嗽"
+    item [4]:
+        class = "IntervalTier"
+        name = "音素"
+        xmin = 0
+        xmax = 8.44
+        intervals: size = 31
+        intervals [1]:
+            xmin = 0
+            xmax = 0.5
+            text = "sil"
+        intervals [2]:
+            xmin = 0.5
+            xmax = 0.675
+            text = "n"
+        intervals [3]:
+            xmin = 0.675
+            xmax = 0.85
+            text = "i3"
+        intervals [4]:
+            xmin = 0.85
+            xmax = 1.025
+            text = "h"
+        intervals [5]:
+            xmin = 1.025
+            xmax = 1.2
+            text = "ao3"
+        intervals [6]:
+            xmin = 1.2
+            xmax = 1.5
+            text = "sil"
+        intervals [7]:
+            xmin = 1.5
+            xmax = 1.65
+            text = "w"
+        intervals [8]:
+            xmin = 1.65
+            xmax = 1.8
+            text = "o3"
+        intervals [9]:
+            xmin = 1.8
+            xmax = 1.9500000000000002
+            text = "m"
+        intervals [10]:
+            xmin = 1.9500000000000002
+            xmax = 2.1
+            text = "en5"
+        intervals [11]:
+            xmin = 2.1
+            xmax = 2.275
+            text = "j"
+        intervals [12]:
+            xmin = 2.275
+            xmax = 2.45
+            text = "in1"
+        intervals [13]:
+            xmin = 2.45
+            xmax = 2.625
+            text = "t"
+        intervals [14]:
+            xmin = 2.625
+            xmax = 2.8
+            text = "ian1"
+        intervals [15]:
+            xmin = 2.8
+            xmax = 2.95
+            text = "q"
+        intervals [16]:
+            xmin = 2.95
+            xmax = 3.1
+            text = "v4"
+        intervals [17]:
+            xmin = 3.1
+            xmax = 3.3
+            text = "b"
+        intervals [18]:
+            xmin = 3.3
+            xmax = 3.5
+            text = "ei3"
+        intervals [19]:
+            xmin = 3.5
+            xmax = 3.7
+            text = "j"
+        intervals [20]:
+            xmin = 3.7
+            xmax = 3.9
+            text = "ing1"
+        intervals [21]:
+            xmin = 3.9
+            xmax = 4.4
+            text = "sil"
+        intervals [22]:
+            xmin = 4.4
+            xmax = 4.640000000000001
+            text = "t"
+        intervals [23]:
+            xmin = 4.640000000000001
+            xmax = 4.88
+            text = "ian1"
+        intervals [24]:
+            xmin = 4.88
+            xmax = 5.12
+            text = "an1"
+        intervals [25]:
+            xmin = 5.12
+            xmax = 5.359999999999999
+            text = "m"
+        intervals [26]:
+            xmin = 5.359999999999999
+            xmax = 5.6
+            text = "en2"
+        intervals [27]:
+            xmin = 5.6
+            xmax = 5.8
+            text = "g"
+        intervals [28]:
+            xmin = 5.8
+            xmax = 6.0
+            text = "uang3"
+        intervals [29]:
+            xmin = 6.0
+            xmax = 6.2
+            text = "ch"
+        intervals [30]:
+            xmin = 6.2
+            xmax = 6.4
+            text = "ang3"
+        intervals [31]:
+            xmin = 6.4
+            xmax = 8.44
+            text = "sil"
+    item [5]:
+        class = "IntervalTier"
+        name = "notes"
+        xmin = 0
+        xmax = 8.44
+        intervals: size = 3
+        intervals [1]:
+            xmin = 0
+            xmax = 3
+            text = ""
+        intervals [2]:
+            xmin = 3
+            xmax = 3.9
+            text = "这里有笑声"
+        intervals [3]:
+            xmin = 3.9
+            xmax = 8.44
+            text = ""

@@ -30,18 +30,19 @@ work: browsers block ES modules on `file://`.
 
 ## Conventions
 
-- **Tiers**: by name first: words "word", "词" or "字"; phones "phone", "phon", "seg", "音素", "音节", "声韵" or "拼音"
-  (any case). Failing that, by structure: of two tiers whose word edges all lie on the other's edges, the finer is the
-  phone tier. Failing that, the first tier and no phones. The two selects (word tier, then phone tier) change either;
-  with no phone tier the player shows words and pauses only. Labels in any script (UTF-8 or UTF-16) are shown as written.
+- **Tiers**: every interval tier is drawn under the spectrogram with its own name, and each cell can be clicked and
+  heard. The text above reads from two of them: the word tier and the phone tier, found by name first (words "word",
+  "词" or "字"; phones "phone", "phon", "seg", "音素", "音节", "声韵" or "拼音", any case), then by structure (of two tiers
+  whose word edges all lie on the other's edges, the finer is the phone tier), else the first tier alone. Labels in any
+  script (UTF-8 or UTF-16) are shown as written.
 - **Pauses**: an empty label or `sil`, `sp`, `spn`, `<eps>` (any case, surrounding spaces ignored) is a pause, not a
   word or phone. Adjacent pauses merge; on the word tier a pause is simply not a word.
 - **Phones**: ARPAbet labels (with or without stress digits) are shown in IPA (General American, no stress marks);
   any other label, IPA included, is shown as it is.
 - **Length**: the recording sets the length. If the TextGrid's end differs from it by more than 20 ms, a warning says
   so; intervals past the end of the recording are cut at it.
-- **Downloads**: the wav is the 16 kHz mono signal as shown (16-bit PCM). The TextGrid holds the two tiers shown,
-  with their original labels, on the recording's length, pauses as empty intervals.
+- **Downloads**: the wav is the 16 kHz mono signal as shown (16-bit PCM). The TextGrid holds every tier shown, with their
+  original labels, on the recording's length, pauses as empty intervals.
 
 ## Browser support
 

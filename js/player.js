@@ -107,9 +107,10 @@ const urls = [];  // the last player's object URLs, let go with it
 // phones: [{label (IPA, "" a pause), s, e}], hasPhones, textGrid, source}. Without a phone tier (hasPhones false)
 // phones holds only the pauses, drawn in the word tier, and no phones show under the words.
 export async function player(el, d) {
-  const { x, sr, dur, words, phones, hasPhones } = d, eps = 1e-6;
+  const { x, sr, dur, words, phones, hasPhones, extra = [] } = d, eps = 1e-6;
   for (const u of urls.splice(0)) URL.revokeObjectURL(u);
-  const kinds = { w: [], p: [], g: [] };
+  const kinds = { w: [], p: [], g: [] }, xkeys = extra.map((_, i) => `x${i}`), xname = Object.fromEntries(extra.map((t, i) => [`x${i}`, t.name]));
+  extra.forEach((t, i) => { kinds[`x${i}`] = t.cells.map((c) => ({ k: `x${i}`, s: c.s, e: c.e, label: c.label, els: [] })); });
   for (const w of words) kinds.w.push({ k: "w", s: w.s, e: w.e, label: w.label, ipa: w.ipa, els: [] });
   for (const p of phones) kinds[p.label ? "p" : "g"].push({ k: p.label ? "p" : "g", s: p.s, e: p.e, label: p.label, els: [] });
   const ref = (g) => `data-k="${g.k}" data-i="${kinds[g.k].indexOf(g)}"`;
@@ -149,13 +150,14 @@ export async function player(el, d) {
     + `<div class="sp-read" data-size="${words.length <= 40 ? "m" : "s"}">${read}</div>`
     + `<div class="sp-over"><div class="sp-win"></div>${wave(x, 800)}<i></i></div>`
     + '<div class="sp-scope"><div class="sp-axis"><div class="sp-ax-ruler">s</div><div class="sp-ax-wave"></div>'
-    + `<div class="sp-ax-spec">${khz.join("")}<em>kHz</em></div><div class="sp-ax-words">words</div>${hasPhones ? '<div class="sp-ax-phones">phones</div>' : ""}</div>`
+    + `<div class="sp-ax-spec">${khz.join("")}<em>kHz</em></div><div class="sp-ax-words">${esc(d.wordName)}</div>${hasPhones ? `<div class="sp-ax-phones">${esc(d.phoneName)}</div>` : ""}${extra.map((t) => `<div class="sp-ax-x">${esc(t.name)}</div>`).join("")}</div>`
     + '<div class="sp-scroll"><div class="sp-lane"><div class="sp-ruler"></div>'
     + `<div class="sp-seek"><div class="sp-wave">${wave(x, Math.min(300 * Math.max(1, Math.round(dur)), 12000))}</div>`
     + `<div class="sp-spec"><div></div></div><div class="sp-bounds">${bounds}</div><div class="sp-band"></div><div class="sp-sel" hidden></div></div>`
     + (hasPhones ? `<div class="sp-tier sp-words">${kinds.w.map(cell).join("")}</div>`
       + `<div class="sp-tier sp-phones">${[...kinds.p, ...kinds.g].sort((a, b) => a.s - b.s).map(cell).join("")}</div>`
       : `<div class="sp-tier sp-words">${[...kinds.w, ...kinds.g].sort((a, b) => a.s - b.s).map(cell).join("")}</div>`)
+    + xkeys.map((k) => `<div class="sp-tier sp-extra">${kinds[k].map(cell).join("")}</div>`).join("")
     + '<div class="sp-hover"><span></span></div><div class="sp-cursor"></div></div></div></div>'
     + '<div class="sp-info"></div>'
     + `<div class="sp-foot"><dl><div title="pauses inside the recording; 5th&ndash;95th percentile of their lengths"><dt>pauses</dt><dd>${ms.length} <small>${spread}</small></dd></div></dl>`
@@ -208,8 +210,8 @@ export async function player(el, d) {
     ? `<b class="${cls}">${esc(g.label) || "&#8203;"}</b>${extra}<u>${g.s.toFixed(2)}&ndash;${g.e.toFixed(2)} s &middot; ${Math.round(1000 * (g.e - g.s))} ms</u>`
     : `<b class="${cls}">&mdash;</b>`) + "</div>";
   const inspect = () => {  // under the pointer, else under the playhead
-    const [word, phone, gap] = under, w = hot?.k === "w" ? hot : word, pg = hot && hot.k !== "w" ? hot : phone || gap;
-    const html = field("word", w, "serif", w?.ipa ? `<i>/${esc(w.ipa)}/</i>` : "") + field(pg && !pg.label || !hasPhones ? "pause" : "phone", pg, "ipa");
+    const [word, phone, gap] = under, hx = hot && xname[hot.k] ? hot : null, w = hot?.k === "w" ? hot : word, pg = hot && hot.k !== "w" && !hx ? hot : phone || gap;
+    const html = field("word", w, "serif", w?.ipa ? `<i>/${esc(w.ipa)}/</i>` : "") + field(pg && !pg.label || !hasPhones ? "pause" : "phone", pg, "ipa") + (hx ? field(esc(xname[hx.k]), hx, "serif") : "");
     if (html !== shown) info.innerHTML = shown = html;
   };
   const paint = (ev) => {
@@ -218,6 +220,7 @@ export async function player(el, d) {
     for (const l of lines) l.style.left = xp;
     clock.textContent = t.toFixed(2);
     under = ["w", "p", "g"].map((k) => mark(k, t));
+    for (const k of xkeys) mark(k, t);
     const [word] = under;
     for (const g of kinds.w) g.els[0].classList.toggle("read", t >= g.e);
     band.style.opacity = word ? 1 : 0;

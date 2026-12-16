@@ -7,7 +7,6 @@ const SR = 16000, SLACK = 0.02, eps = 1e-6;
 const PAUSE = /^(|sil|sp|spn|<eps>)$/i;  // labels that mark a pause, not a word or phone
 const EXAMPLE = { wav: "female-7850.wav", grid: "female-7850.TextGrid" };
 const $ = (id) => document.getElementById(id);
-const wordSel = $("word-tier"), phoneSel = $("phone-tier");
 let audio = null, grid = null, audioJob = 0, gridJob = 0;  // audio: {x, name, url, file}; grid: {tg, file}
 
 const say = (el, msg) => { el.textContent = msg; el.hidden = !msg; };
@@ -52,13 +51,9 @@ async function loadGrid(file) {
   grid = { tg, file: file.name };
   $("grid-name").textContent = file.name;
   const [w, p] = pickTiers(tg.tiers);
-  const opts = tg.tiers.map((t, k) => `<option value="${k}">${t.name.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`) || `tier ${k + 1}`}</option>`).join("");
-  wordSel.innerHTML = opts; phoneSel.innerHTML = `<option value="-1">none</option>${opts}`;
-  wordSel.value = String(w); phoneSel.value = String(p);
-  $("tiers").hidden = false;
+  grid.pick = [w, p];
   return true;
 }
-wordSel.onchange = phoneSel.onchange = () => show();
 // words and phones by name (English or Chinese); failing that, by structure: the phone tier is the finer of two tiers
 // whose word edges all lie on its edges; failing that, the first tier and no phones
 const WORD = /word|词|字/i, PHONE = /phone|phon|seg|音素|音节|声韵|拼音/i;
@@ -76,11 +71,11 @@ function pickTiers(tiers) {
   return best ? [best[0], best[1]] : [Math.max(0, w), p];
 }
 
-// the chosen tiers -> the player's words and phones, on the recording's length
+// the TextGrid's tiers -> the player: the words and phones read from the two picked tiers, every other tier drawn as it is
 function show() {
   if (!audio || !grid) return;
   const { x } = audio, { tg } = grid, dur = x.length / SR;
-  const wt = tg.tiers[+wordSel.value], pt = tg.tiers[+phoneSel.value] ?? null;
+  const wt = tg.tiers[grid.pick[0]], pt = tg.tiers[grid.pick[1]] ?? null;
   const off = Math.abs(tg.xmax - dur) > SLACK;
   say($("warn"), off ? `The TextGrid runs to ${tg.xmax.toFixed(2)} s, the recording to ${dur.toFixed(2)} s; shown on the recording's length.` : "");
   const clip = (tier) => tier.intervals.filter((v) => v.s < dur - eps && v.e > v.s)
@@ -98,10 +93,12 @@ function show() {
   }
   pause(t, dur);
   for (const w of words) w.ipa = phones.filter((p) => p.label && p.s >= w.s - eps && p.e <= w.e + eps).map((p) => p.label).join("");
-  const kept = [{ name: wt.name, items: words.map((w) => ({ text: w.label, start: w.s, end: w.e })) }];
-  if (pt) kept.push({ name: pt.name, items: phones.filter((p) => p.label).map((p) => ({ text: p.raw, start: p.s, end: p.e })) });
+  const extra = tg.tiers.filter((t) => t !== wt && t !== pt).map((t) => ({ name: t.name, cells: clip(t) }));
+  const kept = tg.tiers.map((t) => t === wt ? { name: t.name, items: words.map((w) => ({ text: w.label, start: w.s, end: w.e })) }
+    : t === pt ? { name: t.name, items: phones.filter((p) => p.label).map((p) => ({ text: p.raw, start: p.s, end: p.e })) }
+    : { name: t.name, items: clip(t).filter((v) => v.label).map((v) => ({ text: v.label, start: v.s, end: v.e })) });
   const source = grid.file;
-  player($("player"), { x, sr: SR, dur, name: audio.name, words, phones, hasPhones: !!pt, textGrid: textGrid(dur, kept), source });
+  player($("player"), { x, sr: SR, dur, name: audio.name, words, phones, hasPhones: !!pt, wordName: wt.name, phoneName: pt?.name, extra, textGrid: textGrid(dur, kept), source });
 }
 
 // the pickers, a drop of either or both files, the example

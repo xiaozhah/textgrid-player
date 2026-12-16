@@ -45,10 +45,6 @@ main { max-width: 1560px; margin: 0 auto; padding: 40px clamp(16px, 20vw - 176px
 .file-name { min-width: 0; font-family: var(--mono); font-size: 12px; color: var(--ink2); white-space: nowrap;
   overflow: hidden; text-overflow: ellipsis; }
 #audio-preview { margin-top: 10px; }
-.tiers { display: flex; flex-wrap: wrap; gap: 8px 16px; margin-top: 12px; }
-.tiers select { max-width: 14em; font: 13px/1.5 var(--sans); letter-spacing: 0; text-transform: none; color: var(--ink);
-  background: var(--card); border: 1px solid var(--rule); border-radius: 999px; padding: 4px 10px; cursor: pointer; }
-.tiers select:hover { border-color: var(--ink); }
 [hidden] { display: none !important; }
 
 .note { margin: 0; padding: 8px 12px; font-size: 13px; border-left: 2px solid var(--now);
@@ -62,7 +58,7 @@ body.drop::after { content: 'Drop the recording and its TextGrid'; position: fix
   background: color-mix(in srgb, var(--paper) 88%, transparent); }
 
 /* ---- the player ---- */
-.sp { --h-wave: 46px; --h-spec: 176px; --h-words: 34px; --h-phones: 30px; --h-ruler: 22px; --gutter: 44px;
+.sp { --h-wave: 46px; --h-spec: 176px; --h-words: 34px; --h-phones: 30px; --h-extra: 28px; --h-ruler: 22px; --gutter: 44px;
   position: relative; outline: none; }
 .sp-grow { flex: 1; }
 .sp-bar { position: relative; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
@@ -144,7 +140,8 @@ body.drop::after { content: 'Drop the recording and its TextGrid'; position: fix
 .sp-ax-spec { height: var(--h-spec); }
 .sp-ax-words { height: var(--h-words); }
 .sp-ax-phones { height: var(--h-phones); }
-.sp-ax-words, .sp-ax-phones, .sp-ax-ruler { padding-left: 5px; letter-spacing: .04em; overflow: hidden; }
+.sp-ax-x { height: var(--h-extra); }
+.sp-ax-words, .sp-ax-phones, .sp-ax-x, .sp-ax-ruler { padding-left: 5px; letter-spacing: .04em; overflow: hidden; }
 .sp-scroll { flex: 1; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
   overscroll-behavior: contain; }
 .sp-scroll::-webkit-scrollbar { display: none; }
@@ -165,6 +162,7 @@ body.drop::after { content: 'Drop the recording and its TextGrid'; position: fix
 .sp-sel { border: solid var(--now); border-width: 0 1px; }
 .sp-tier { position: relative; border-top: 1px solid var(--rule); }
 .sp-words { height: var(--h-words); font-family: var(--serif); font-size: 16px; }
+.sp-extra { height: var(--h-extra); font-family: var(--sans); font-size: 13px; color: var(--ink2); }
 .sp-phones { height: var(--h-phones); font-family: var(--ipa); font-size: 14px; color: var(--ink2); }
 .sp-seg { position: absolute; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center;
   overflow: hidden; white-space: nowrap; cursor: pointer; border-left: 1px solid var(--rule);
