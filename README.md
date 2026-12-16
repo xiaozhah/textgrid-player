@@ -79,4 +79,4 @@ page's own server. Last run: 284/284 checks (Chromium and WebKit).
 
 ## Licence
 
-Code: MIT (`LICENSE`). Fonts: SIL Open Font License 1.1 (`fonts/OFL.txt`). The example recording is LibriTTS-R (CC BY 4.0).
+Fonts: SIL Open Font License 1.1 (`fonts/OFL.txt`). The example recording is LibriTTS-R (CC BY 4.0).
